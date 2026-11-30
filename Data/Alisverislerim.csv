@@ -1,0 +1,103 @@
+tarih,magaza,urun_sayisi,kategori,ihtiyac_keyfi,durum,tutar_seviyesi
+2026-02-08,Trendyol,2,ev/dekor,keyfi,teslim,düşük
+2026-02-16,Trendyol,1,kişisel bakım,keyfi,teslim,düşük
+2026-02-21,Trendyol,1,sağlık,ihtiyaç,teslim,düşük
+2026-02-23,Trendyol,1,kişisel bakım,keyfi,teslim,yüksek
+2026-02-25,Trendyol,2,spor,ihtiyaç,teslim,orta
+2026-02-25,Trendyol,1,elektronik aksesuar,ihtiyaç,teslim,düşük
+2026-02-27,Zara,2,giyim,keyfi,teslim,yüksek
+2026-03-01,Trendyol,1,aksesuar,keyfi,teslim,yüksek
+2026-03-02,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-03-07,Trendyol,1,kişisel bakım,ihtiyaç,iptal,düşük
+2026-03-10,Trendyol,1,kişisel bakım,ihtiyaç,teslim,düşük
+2026-03-10,Trendyol,2,giyim,keyfi,teslim,orta
+2026-03-11,Trendyol,2,spor,ihtiyaç,teslim,düşük
+2026-03-13,Trendyol,2,giyim,keyfi,teslim,yüksek
+2026-03-20,Trendyol,1,kişisel bakım,keyfi,teslim,düşük
+2026-03-24,Zara,3,giyim,keyfi,teslim,yüksek
+2026-03-25,Trendyol,1,giyim,keyfi,teslim,orta
+2026-03-31,Trendyol,2,makyaj,keyfi,teslim,yüksek
+2026-04-05,Trendyol,3,giyim,ihtiyaç,teslim,yüksek
+2026-04-07,Trendyol,2,makyaj,keyfi,teslim,orta
+2026-04-08,Zara,2,giyim,keyfi,teslim,yüksek
+2026-04-13,Trendyol,3,giyim,keyfi,teslim,orta
+2026-04-13,Trendyol,1,giyim,keyfi,iade,yüksek
+2026-04-14,Trendyol,1,ev,keyfi,iptal,düşük
+2026-04-16,Trendyol,1,giyim,keyfi,teslim,orta
+2026-04-18,Trendyol,1,makyaj,keyfi,teslim,orta
+2026-04-19,Trendyol,1,cilt bakım,keyfi,teslim,orta
+2026-04-19,Trendyol,1,giyim,keyfi,iade,orta
+2026-04-20,Trendyol,1,giyim,ihtiyaç,teslim,düşük
+2026-04-23,Trendyol,1,giyim,keyfi,teslim,orta
+2026-04-27,Trendyol,2,kişisel bakım,keyfi,teslim,orta
+2026-04-27,Trendyol,1,ihtiyaç,ihtiyaç,teslim,düşük
+2026-05-05,Trendyol,1,giyim,keyfi,teslim,orta
+2026-05-05,Trendyol,6,temizlik/ev,ihtiyaç,teslim,orta
+2026-05-09,Trendyol,2,cilt bakım,keyfi,teslim,düşük
+2026-05-09,Stradivarius,1,giyim,keyfi,teslim,yüksek
+2026-05-10,Trendyol,1,cilt bakım,keyfi,teslim,düşük
+2026-05-11,Trendyol,1,cilt bakım,ihtiyaç,teslim,orta
+2026-05-20,Trendyol,2,giyim,keyfi,teslim,düşük
+2026-05-20,Trendyol,1,giyim,keyfi,teslim,orta
+2026-05-20,Trendyol,1,makyaj,keyfi,teslim,düşük
+2026-05-20,Trendyol,1,makyaj,keyfi,iptal,düşük
+2026-05-22,Trendyol,1,makyaj,keyfi,teslim,düşük
+2026-05-28,Trendyol,1,giyim,keyfi,teslim,orta
+2026-05-30,Trendyol,1,aksesuar,keyfi,teslim,orta
+2026-06-01,Zara,1,aksesuar,keyfi,teslim,yüksek
+2026-06-01,Trendyol,1,giyim,keyfi,teslim,orta
+2026-06-02,Trendyol,1,giyim,keyfi,teslim,düşük
+2026-06-02,Trendyol,1,giyim,ihtiyaç,teslim,düşük
+2026-06-04,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-06-07,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-06-14,Trendyol,5,makyaj,keyfi,teslim,yüksek
+2026-06-18,Trendyol,4,makyaj,keyfi,teslim,orta
+2026-06-19,Zara,3,giyim,keyfi,teslim,yüksek
+2026-07-05,Trendyol,4,giyim,keyfi,teslim,yüksek
+2026-07-13,Zara,4,giyim,keyfi,teslim,yüksek
+2026-07-14,Zara,2,giyim,keyfi,teslim,orta
+2026-07-24,Trendyol,1,giyim,keyfi,teslim,düşük
+2026-07-26,Trendyol,1,giyim,keyfi,teslim,orta
+2026-08-16,Trendyol,3,giyim,keyfi,teslim,yüksek
+2026-08-18,Zara,1,giyim,keyfi,teslim,yüksek
+2026-09-05,Trendyol,3,parfüm,keyfi,teslim,orta
+2026-09-06,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-09-11,Zara,2,giyim,keyfi,teslim,orta
+2026-09-22,Trendyol,2,makyaj,keyfi,teslim,yüksek
+2026-09-28,Zara,1,ev/dekor,keyfi,teslim,yüksek
+2026-09-29,Trendyol,1,giyim,keyfi,teslim,orta
+2026-10-01,Trendyol,1,elektronik aksesuar,ihtiyaç,teslim,orta
+2026-10-02,Trendyol,1,aksesuar,keyfi,teslim,yüksek
+2026-10-03,Pull&Bear,1,giyim,keyfi,teslim,yüksek
+2026-10-04,Trendyol,1,ihtiyaç,ihtiyaç,teslim,düşük
+2026-10-13,Trendyol,1,kırtasiye,keyfi,teslim,düşük
+2026-10-13,Trendyol,1,giyim,keyfi,teslim,düşük
+2026-10-13,Trendyol,2,giyim,keyfi,iptal,yüksek
+2026-10-15,Trendyol,1,spor,ihtiyaç,teslim,düşük
+2026-10-20,Trendyol,1,elektronik aksesuar,ihtiyaç,teslim,düşük
+2026-10-22,Zara,1,giyim,keyfi,teslim,yüksek
+2026-10-25,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-10-28,Zara,1,giyim,keyfi,iptal,yüksek
+2026-10-29,Sephora,1,makyaj,keyfi,teslim,yüksek
+2026-10-31,Zara,1,giyim,keyfi,teslim,yüksek
+2026-11-01,Trendyol,1,cilt bakım,ihtiyaç,teslim,orta
+2026-11-04,Trendyol,1,makyaj,keyfi,teslim,orta
+2026-11-05,Trendyol,1,ihtiyaç,ihtiyaç,teslim,düşük
+2026-11-06,Trendyol,3,cilt bakım,keyfi,teslim,orta
+2026-11-07,Trendyol,4,giyim,ihtiyaç,teslim,orta
+2026-11-09,Zara,1,giyim,keyfi,teslim,yüksek
+2026-11-10,Trendyol,2,hijyen,ihtiyaç,teslim,orta
+2026-11-10,Trendyol,1,cilt bakım,keyfi,teslim,orta
+2026-11-10,Trendyol,4,ev/koku,keyfi,teslim,düşük
+2026-11-10,Trendyol,1,takviye,keyfi,teslim,düşük
+2026-11-11,Trendyol,2,temizlik/ev,ihtiyaç,teslim,düşük
+2026-11-13,Trendyol,1,aksesuar,keyfi,teslim,düşük
+2026-11-13,Trendyol,1,kişisel bakım,ihtiyaç,teslim,düşük
+2026-11-16,Trendyol,1,cilt bakım,ihtiyaç,teslim,orta
+2026-11-16,Trendyol,1,giyim,keyfi,teslim,yüksek
+2026-11-17,Trendyol,1,aksesuar,keyfi,teslim,düşük
+2026-11-22,Trendyol,2,kişisel bakım,ihtiyaç,teslim,düşük
+2026-11-24,Zara,1,giyim,keyfi,teslim,yüksek
+2026-11-24,Trendyol,2,giyim,keyfi,teslim,orta
+2026-11-24,Trendyol,1,kişisel bakım,ihtiyaç,teslim,düşük
+2026-11-24,Trendyol,1,giyim,keyfi,teslim,orta
