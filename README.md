@@ -18,12 +18,12 @@ All data belongs to me and was collected from my own accounts and records.
 | File | Source | Period | Size | Columns |
 |---|---|---|---|---|
 | `Data/SinavTakvimi.csv` | My exam calendar | Mar – Dec 2026 | 16 exams | date, course, exam type (midterm / final) |
-| `Data/Saglik.csv` | Apple Watch, exported from the Apple Health app | 4 Feb – 23 Nov 2026 | 293 days | steps; active, basal and total calories; total sleep; deep, REM and core sleep; time awake |
-| `Data/Alisverislerim.csv` | My order histories on Trendyol, Zara, Stradivarius, Pull&Bear and Sephora | 8 Feb – 24 Nov 2026 | 102 orders | date, store, number of items, category, need/impulse label, status (delivered / cancelled / returned), price level |
+| `Data/Saglik.csv` | Apple Watch, exported from the Apple Health app | 4 Feb – 23 Dec 2026 | 323 days | steps; active, basal and total calories; total sleep; deep, REM and core sleep; time awake |
+| `Data/Alisverislerim.csv` | My order histories on Trendyol, Zara, Stradivarius, Pull&Bear and Sephora | 8 Feb – 16 Dec 2026 | 109 orders | date, store, number of items, category, need/impulse label, status (delivered / cancelled / returned), price level |
 
 **How the shopping data was collected:** I went through my order history in each store's app, took screenshots, and transcribed every order into a table. I labeled each order myself as a *need* (ihtiyaç) or *impulse* (keyfi) purchase.
 
-**Privacy:** The shopping data in this repository is anonymized. Exact prices and product names are removed, and each order's price is given as a level instead: *low* (up to about 600 TL), *medium* (about 600–1,235 TL) or *high* (above that), with one third of the orders in each level.
+**Privacy:** The shopping data in this repository is anonymized. Exact prices and product names are removed, and each order's price is given as a level instead: *low* (up to about 600 TL), *medium* (about 600–1,250 TL) or *high* (above that), with roughly one third of the orders in each level.
 
 ## Tools & Technologies
 
@@ -47,17 +47,18 @@ All data belongs to me and was collected from my own accounts and records.
 
 ### 1. Data Preprocessing & Cleaning
 
-**First look:** Checked the first and last rows, column types, missing values and duplicates of each dataset. There were no duplicates. The health data had 6 days without sleep data and 1 day without calorie data, and the 5 fall exams have no course name or exam type.
+**First look:** Checked the first and last rows, column types, missing values and duplicates of each dataset. There were no duplicates. The health data had 7 days without sleep data and 2 days without calorie data, and the 5 fall exams have no course name or exam type.
 
 **Shopping data:**
 - Fixed 3 orders where the category column contained the need/impulse label ("ihtiyaç") instead of a real category.
-- Grouped 16 categories into 6 groups (clothing, cosmetics, personal care, home, accessories, other), because many categories had only 1–3 orders.
+- Grouped 17 categories into 6 groups (clothing, cosmetics, personal care, home, accessories, other), because many categories had only 1–3 orders.
 - Converted the price level to a number (low = 1, medium = 2, high = 3) and created an impulse flag (keyfi = 1, ihtiyaç = 0).
-- Kept cancelled (5) and returned (2) orders, because the project studies the decision to order.
+- Kept cancelled (6) and returned (2) orders, because the project studies the decision to order.
 
 **Health data:**
 - Removed sleep records from 4 nights with zero deep sleep and only 1–4 hours of total sleep, since the watch was most likely not worn.
 - Removed active calories from 3 days with more than 5,000 steps but under 100 active calories, since the steps were probably counted by the phone while the watch was off.
+- Removed active calories from 1 day (5 Dec) with less than half the usual basal calories, since the watch was off for much of the day.
 - Kept total sleep, steps and active calories for the analysis.
 
 **Exam data:** Defined an exam week as the exam day and the 6 days before it.
@@ -67,7 +68,7 @@ All data belongs to me and was collected from my own accounts and records.
 - **Step B (Merge):** Joined the daily shopping table to the health data on date; days with no orders got 0.
 - **Step C (New variables):** Added whether each day had an order, had an impulse order or was in an exam week, plus the previous day's steps and calories, the day of the week and the month.
 
-The final table has 293 days (4 Feb – 23 Nov 2026), of which 60 are exam-week days. The 4 orders from 24 Nov and the exams after 23 Nov are outside this range.
+The final table has 323 days (4 Feb – 23 Dec 2026), of which 79 are exam-week days, and it includes all 109 orders.
 
 ### 2. Summary Statistics
 
@@ -75,20 +76,16 @@ The final table has 293 days (4 Feb – 23 Nov 2026), of which 60 are exam-week 
 
 | | Other days | Exam weeks |
 |---|---|---|
-| Days with an order | 24% | 37% |
-| Days with an impulse order | 18% | 33% |
-| Orders per day | 0.29 | 0.52 |
-| Price score per day | 0.58 | 1.03 |
-| Sleep (hours) | 6.74 | 6.04 |
-| Steps | 6,761 | 7,955 |
+| Days with an order | 24% | 34% |
+| Days with an impulse order | 18% | 30% |
+| Orders per day | 0.28 | 0.51 |
+| Price score per day | 0.57 | 1.01 |
+| Sleep (hours) | 6.75 | 6.06 |
+| Steps | 6,736 | 8,014 |
 | Active calories (kcal) | 290 | 328 |
 
 In exam weeks, I shopped more often, made more impulse purchases and spent more. I also slept less but walked more and burned more calories, probably because I spent more time on campus.
 
-**Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in November (17 orders), followed by April and October (14 each). Average sleep stayed between 6.2 and 7.0 hours every month, while average steps ranged from about 5,400 a day in September to 7,900 in March.
+**Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in November (23 orders), followed by April and October (14 each). Average sleep stayed between 6.2 and 7.0 hours every month, while average steps ranged from about 5,400 a day in September to 7,900 in March.
 
-**Category groups:** Clothing (48 orders), cosmetics (20) and accessories (6) were almost all impulse purchases (85–100%), while personal care and "other" (sports, electronics, stationery) were mostly need purchases.
-
-
-
-
+**Category groups:** Clothing (52 orders), cosmetics (20) and accessories (7) were almost all impulse purchases (85–100%), while personal care and "other" (sports, electronics, stationery) were mostly need purchases.
