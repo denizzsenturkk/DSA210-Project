@@ -85,7 +85,7 @@ The final table has 293 days (4 Feb – 23 Nov 2026), of which 60 are exam-week 
 
 In exam weeks, I shopped more often, made more impulse purchases and spent more. I also slept less but walked more and burned more calories, probably because I spent more time on campus.
 
-**Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in October and November. Sleep, steps and calories stayed fairly stable from month to month.
+**Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in November (17 orders), followed by April and October (14 each). Average sleep stayed between 6.2 and 7.0 hours every month, while average steps ranged from about 5,400 a day in September to 7,900 in March.
 
 **Category groups:** Clothing (48 orders), cosmetics (20) and accessories (6) were almost all impulse purchases (85–100%), while personal care and "other" (sports, electronics, stationery) were mostly need purchases.
 
