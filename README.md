@@ -43,6 +43,51 @@ All data belongs to me and was collected from my own accounts and records.
 
 - **H3 (Health vs. Shopping):** After a night of short sleep, or a day of low activity (few steps, few active calories), I am more likely to make an impulse purchase.
 
+## Data Analysis
+
+### 1. Data Preprocessing & Cleaning
+
+**First look:** Checked the first and last rows, column types, missing values and duplicates of each dataset. There were no duplicates. The health data had 6 days without sleep data and 1 day without calorie data, and the 5 fall exams have no course name or exam type.
+
+**Shopping data:**
+- Fixed 3 orders where the category column contained the need/impulse label ("ihtiyaç") instead of a real category.
+- Grouped 16 categories into 6 groups (clothing, cosmetics, personal care, home, accessories, other), because many categories had only 1–3 orders.
+- Converted the price level to a number (low = 1, medium = 2, high = 3) and created an impulse flag (keyfi = 1, ihtiyaç = 0).
+- Kept cancelled (5) and returned (2) orders, because the project studies the decision to order.
+
+**Health data:**
+- Removed sleep records from 4 nights with zero deep sleep and only 1–4 hours of total sleep, since the watch was most likely not worn.
+- Removed active calories from 3 days with more than 5,000 steps but under 100 active calories, since the steps were probably counted by the phone while the watch was off.
+- Kept total sleep, steps and active calories for the analysis.
+
+**Exam data:** Defined an exam week as the exam day and the 6 days before it.
+
+**Merging Strategy:** The shopping data has one row per order and the health data one row per day, so everything was combined into one table with one row per day:
+- **Step A (Aggregation):** Grouped orders by date (number of orders, impulse orders and total price score per day).
+- **Step B (Merge):** Joined the daily shopping table to the health data on date; days with no orders got 0.
+- **Step C (New variables):** Added whether each day had an order, had an impulse order or was in an exam week, plus the previous day's steps and calories, the day of the week and the month.
+
+The final table has 293 days (4 Feb – 23 Nov 2026), of which 60 are exam-week days. The 4 orders from 24 Nov and the exams after 23 Nov are outside this range.
+
+### 2. Summary Statistics
+
+**Exam weeks vs. other days:**
+
+| | Other days | Exam weeks |
+|---|---|---|
+| Days with an order | 24% | 37% |
+| Days with an impulse order | 18% | 33% |
+| Orders per day | 0.29 | 0.52 |
+| Price score per day | 0.58 | 1.03 |
+| Sleep (hours) | 6.74 | 6.04 |
+| Steps | 6,761 | 7,955 |
+| Active calories (kcal) | 290 | 328 |
+
+In exam weeks, I shopped more often, made more impulse purchases and spent more. I also slept less but walked more and burned more calories, probably because I spent more time on campus.
+
+**Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in October and November. Sleep, steps and calories stayed fairly stable from month to month.
+
+**Category groups:** Clothing (48 orders), cosmetics (20) and accessories (6) were almost all impulse purchases (85–100%), while personal care and "other" (sports, electronics, stationery) were mostly need purchases.
 
 
 
