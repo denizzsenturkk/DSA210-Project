@@ -35,13 +35,13 @@ All data belongs to me and was collected from my own accounts and records.
 
 ## Research Hypotheses
 
-**Main hypothesis**
-- **H0:** My shopping behavior (number of orders, spending level, share of impulse purchases) does not differ between exam periods and other periods.
-- **H1:** In the 7 days before an exam, I place more orders, spend more, and make a higher share of impulse purchases than on other days.
+- **H0 (Null Hypothesis):** Exams, health and shopping are not related: my shopping does not change around exams, my sleep, steps and calories do not change around exams, and my sleep and activity are not connected to my shopping.
 
-**Secondary hypotheses**
-- **H2:** My sleep, steps and calories burned are different in the 7 days before exams than on other days.
-- **H3:** After a night of short sleep, or a day of low activity (few steps, few active calories), I am more likely to make an impulse purchase.
+- **H1 (Exams vs. Shopping):** In the 7 days before an exam, I place more orders, spend more, and make a higher share of impulse purchases than on other days.
+
+- **H2 (Exams vs. Health):** My sleep, steps and calories burned are different in the 7 days before an exam than on other days.
+
+- **H3 (Health vs. Shopping):** After a night of short sleep, or a day of low activity (few steps, few active calories), I am more likely to make an impulse purchase.
 
 
 
