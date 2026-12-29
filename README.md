@@ -101,3 +101,60 @@ My main goal was to show how my shopping and health change around exams, support
 - **Orders by day of the week:** I ordered most often on Tuesdays (27 orders) and Mondays (20), and least often from Thursday to Saturday (10–11 each).
 - **Orders by category group:** Clothing was by far the largest group. Clothing, cosmetics and accessories were mostly impulse purchases, while personal care and "other" were mostly need purchases.
 - **Correlation matrix:** Being in an exam week is weakly linked to more orders (0.15) and impulse orders (0.13), shorter sleep (−0.23) and more steps and calories (0.16). Sleep, steps and calories show almost no direct correlation with shopping (between −0.04 and 0.03). Days after shorter sleep had more steps and active calories (−0.34 and −0.40).
+
+### 4. The Countdown to an Exam
+
+To see when the effect happens, I lined up all 15 exam dates and looked at every day from 14 days before to 7 days after each exam, grouped into six periods.
+
+| Period | Days with an order | Days with an impulse order | Sleep (hours) |
+|---|---|---|---|
+| 14–8 days before | 37% | 28% | 6.6 |
+| 7–4 days before | **43%** | **38%** | 6.2 |
+| 3–1 days before | 27% | 24% | 6.2 |
+| Exam day | 33% | 27% | **5.0** |
+| 1–3 days after | 33% | 29% | 6.3 |
+| 4–7 days after | 27% | 23% | 6.5 |
+| **My usual level** | 27% | 21% | 6.6 |
+
+- **Shopping peaks 7–4 days before an exam,** when the exam is coming but still feels far away. In the last 3 days before an exam, shopping drops back to my usual level.
+- **Sleep is lowest on the night before the exam** (5.0 hours compared with my usual 6.6) and recovers within a week.
+- **Shopping after exams is only slightly higher than usual,** so there is little sign of "reward shopping".
+- Exams that are close together have overlapping windows, so some days count for more than one exam.
+
+### 5. Statistical Inference (Hypothesis Testing)
+
+**H1: My Real Exam Calendar vs. 1,000 Fake Calendars**
+
+A permutation test that fits a one-person dataset: I picked 15 random dates as fake exam dates, marked the 7 days up to each one as fake exam weeks, and calculated the difference between fake exam weeks and other days. I repeated this 1,000 times and compared the results with my real exam calendar.
+
+| | Real difference | Fake calendars that matched or beat it | p-value |
+|---|---|---|---|
+| Days with an order | +10.0 points | 65 of 1,000 | 0.065 |
+| Days with an impulse order | +11.9 points | 15 of 1,000 | **0.015** |
+
+The extra impulse shopping in exam weeks is very unlikely to be chance. The increase in all orders is not quite significant, so exams mainly affect impulse purchases.
+
+**Stress or Sales? Spring vs. Fall**
+
+My fall exams overlap with Turkey's biggest sales (11.11 and Black Friday), while my spring exams had no big sales. If sales caused the extra shopping, the effect should only appear in the fall.
+
+| Semester | Impulse days, other days | Impulse days, exam weeks | Difference | p-value |
+|---|---|---|---|---|
+| Spring (no big sales) | 20.2% | 31.2% | +11.0 points | 0.067 |
+| Fall (11.11, Black Friday) | 21.7% | 29.0% | +7.3 points | 0.203 |
+
+The effect was stronger in the spring, without any big sales, so sales do not explain it. Neither semester is significant on its own, because each has only part of the exams, but over the whole year the effect is significant (p = 0.015).
+
+**Standard Tests for H1, H2 and H3** (significance level p < 0.05)
+
+- **H1 (Exams vs. Shopping):** Chi-square tests for days with an order (p = 0.109) and days with an impulse order (p = 0.036), and one-sided Mann–Whitney U tests for orders per day (p = 0.021) and price score per day (p = 0.025).
+- **H2 (Exams vs. Health):** Two-sided Mann–Whitney U tests. In exam weeks, median sleep was 6.0 vs. 6.5 hours (p = 0.0001), median steps 7,606 vs. 6,339 (p < 0.0001) and median active calories 326 vs. 286 kcal (p = 0.0003).
+- **H3 (Health vs. Shopping):** One-sided Mann–Whitney U tests comparing impulse days with other days: sleep the night before (p = 0.898), the previous day's steps (p = 0.850) and the previous day's active calories (p = 0.622). In a logistic regression with sleep, the previous day's steps and exam weeks together, only exam weeks were significant: they doubled the odds of an impulse day (odds ratio 2.19, p = 0.013).
+
+**Verdict**
+
+| Hypothesis | Verdict |
+|---|---|
+| **H1: Exams vs. Shopping** | **Supported** for impulse shopping and spending. Days with any order are not significantly higher. |
+| **H2: Exams vs. Health** | **Supported.** I sleep less but walk more and burn more calories in exam weeks. |
+| **H3: Health vs. Shopping** | **Not supported.** Sleep and activity do not predict impulse days, so exams affect my shopping through something other than lost sleep. |
