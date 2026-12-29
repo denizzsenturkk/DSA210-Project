@@ -89,3 +89,15 @@ In exam weeks, I shopped more often, made more impulse purchases and spent more.
 **Monthly patterns:** Shopping was lowest in the summer (July–September, 2–6 orders a month) and highest in November (23 orders), followed by April and October (14 each). Average sleep stayed between 6.2 and 7.0 hours every month, while average steps ranged from about 5,400 a day in September to 7,900 in March.
 
 **Category groups:** Clothing (52 orders), cosmetics (20) and accessories (7) were almost all impulse purchases (85–100%), while personal care and "other" (sports, electronics, stationery) were mostly need purchases.
+
+### 3. Visualization
+
+My main goal was to show how my shopping and health change around exams, supported by charts on monthly, weekly and category patterns and a correlation matrix that summarizes the relationships between all measures.
+
+- **Weekly orders, exam weeks vs. other weeks:** I placed 3.8 orders on average in exam weeks compared with 1.9 in other weeks. The busiest weeks of the year (7 and 8 orders) were both exam weeks, in April and November.
+- **How often I shop, exam weeks vs. other days:** I ordered something on 34% of exam-week days compared with 24% of other days, and made an impulse order on 30% compared with 18%.
+- **Box plots of sleep, steps and active calories:** In exam weeks, my median sleep was lower (6.0 vs. 6.5 hours), while my steps (7,600 vs. 6,340) and active calories (326 vs. 286 kcal) were higher.
+- **Monthly orders, need vs. impulse:** Impulse orders made up most of my shopping in every month. From July to September and in December, every order was an impulse order, while November had the most need orders (11 of 23).
+- **Orders by day of the week:** I ordered most often on Tuesdays (27 orders) and Mondays (20), and least often from Thursday to Saturday (10–11 each).
+- **Orders by category group:** Clothing was by far the largest group. Clothing, cosmetics and accessories were mostly impulse purchases, while personal care and "other" were mostly need purchases.
+- **Correlation matrix:** Being in an exam week is weakly linked to more orders (0.15) and impulse orders (0.13), shorter sleep (−0.23) and more steps and calories (0.16). Sleep, steps and calories show almost no direct correlation with shopping (between −0.04 and 0.03). Days after shorter sleep had more steps and active calories (−0.34 and −0.40).
