@@ -158,3 +158,36 @@ The effect was stronger in the spring, without any big sales, so sales do not ex
 | **H1: Exams vs. Shopping** | **Supported** for impulse shopping and spending. Days with any order are not significantly higher. |
 | **H2: Exams vs. Health** | **Supported.** I sleep less but walk more and burn more calories in exam weeks. |
 | **H3: Health vs. Shopping** | **Not supported.** Sleep and activity do not predict impulse days, so exams affect my shopping through something other than lost sleep. |
+
+## Machine Learning: Can I Forecast My Impulse Days?
+
+**Goal:** predict whether a day will be an impulse day, using only information available that morning: whether it is an exam week, last night's sleep, the previous day's steps and active calories, the day of the week, and whether I ordered something the previous day.
+
+**Time-based split:** the models were trained on February–September (239 days) and tested on October–December (84 days), like a real forecast. A random split would let the model learn from days that come after the days it predicts.
+
+**Models:**
+- **Dummy model:** always predicts "no impulse day", as a baseline.
+- **Logistic Regression:** with standardized features.
+- **Random Forest:** kept small (depth 3) because of the small number of training days.
+- Both real models use balanced class weights, because only about 1 in 5 days is an impulse day.
+
+| Model | Accuracy | Recall | F1 score | ROC-AUC |
+|---|---|---|---|---|
+| Dummy (always "no impulse") | 0.750 | 0.000 | 0.000 | 0.500 |
+| Logistic Regression | 0.476 | 0.524 | 0.333 | 0.554 |
+| Random Forest | 0.619 | 0.238 | 0.238 | 0.470 |
+
+**Which signals help?** The same logistic regression trained on different groups of signals (ROC-AUC on October–December):
+
+| Signals | ROC-AUC |
+|---|---|
+| Health only (sleep, steps, active calories) | 0.475 |
+| Exam week only | 0.540 |
+| Exam week + day of week | 0.583 |
+| All signals | 0.554 |
+
+**Conclusion:**
+- Individual impulse days cannot be forecast reliably. The best model catches about half of the impulse days, but is only slightly better than a coin flip overall.
+- The dummy model's 75% accuracy shows why accuracy alone is misleading: it never predicts an impulse day.
+- The Random Forest did worse than a coin flip, because a more complex model learns noise from only 239 training days.
+- Exam weeks are the most useful signal and health data the least, which matches the H3 result: exams raise the chance of impulse shopping on average, but sleep and activity do not predict it.
