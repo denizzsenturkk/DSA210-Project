@@ -145,11 +145,11 @@ My fall exams overlap with Turkey's biggest sales (11.11 and Black Friday), whil
 
 The effect was stronger in the spring, without any big sales, so sales do not explain it. Neither semester is significant on its own, because each has only part of the exams, but over the whole year the effect is significant (p = 0.015).
 
-**Standard Tests for H1, H2 and H3** (significance level p < 0.05)
+**Standard Tests for H1, H2 and H3** (significance level p < 0.05). Each Mann–Whitney U test is checked with a Welch's t-test, and both tests agree every time.
 
-- **H1 (Exams vs. Shopping):** Chi-square tests for days with an order (p = 0.109) and days with an impulse order (p = 0.036), and one-sided Mann–Whitney U tests for orders per day (p = 0.021) and price score per day (p = 0.025).
-- **H2 (Exams vs. Health):** Two-sided Mann–Whitney U tests. In exam weeks, median sleep was 6.0 vs. 6.5 hours (p = 0.0001), median steps 7,606 vs. 6,339 (p < 0.0001) and median active calories 326 vs. 286 kcal (p = 0.0003).
-- **H3 (Health vs. Shopping):** One-sided Mann–Whitney U tests comparing impulse days with other days: sleep the night before (p = 0.898), the previous day's steps (p = 0.850) and the previous day's active calories (p = 0.622). In a logistic regression with sleep, the previous day's steps and exam weeks together, only exam weeks were significant: they doubled the odds of an impulse day (odds ratio 2.19, p = 0.013).
+- **H1 (Exams vs. Shopping):** Chi-square tests for days with an order (p = 0.109) and days with an impulse order (p = 0.036). One-sided tests for orders per day (Mann–Whitney p = 0.021, t-test p = 0.016) and price score per day (Mann–Whitney p = 0.025, t-test p = 0.017).
+- **H2 (Exams vs. Health):** Two-sided tests. In exam weeks, median sleep was 6.0 vs. 6.5 hours (Mann–Whitney p = 0.0001, t-test p < 0.0001), median steps 7,606 vs. 6,339 (Mann–Whitney p < 0.0001, t-test p = 0.0005) and median active calories 326 vs. 286 kcal (Mann–Whitney p = 0.0003, t-test p = 0.0011).
+- **H3 (Health vs. Shopping):** One-sided tests comparing impulse days with other days: sleep the night before (Mann–Whitney p = 0.898, t-test p = 0.907), the previous day's steps (p = 0.850 and 0.831) and the previous day's active calories (p = 0.622 and 0.631). In a logistic regression with sleep, the previous day's steps and exam weeks together, only exam weeks were significant: they doubled the odds of an impulse day (odds ratio 2.19, p = 0.013).
 
 **Verdict**
 
@@ -167,15 +167,18 @@ The effect was stronger in the spring, without any big sales, so sales do not ex
 
 **Models:**
 - **Dummy model:** always predicts "no impulse day", as a baseline.
-- **Logistic Regression:** with standardized features.
-- **Random Forest:** kept small (depth 3) because of the small number of training days.
-- Both real models use balanced class weights, because only about 1 in 5 days is an impulse day.
+- **Logistic Regression:** with standardized features and balanced class weights, because only about 1 in 5 days is an impulse day.
+- **K-Nearest Neighbors (KNN):** predicts each day from the 5 most similar days in the training period, using the default of 5 neighbors so the test period is not used to pick the setting.
 
 | Model | Accuracy | Recall | F1 score | ROC-AUC |
 |---|---|---|---|---|
 | Dummy (always "no impulse") | 0.750 | 0.000 | 0.000 | 0.500 |
 | Logistic Regression | 0.476 | 0.524 | 0.333 | 0.554 |
-| Random Forest | 0.619 | 0.238 | 0.238 | 0.470 |
+| KNN (5 neighbors) | 0.774 | 0.286 | 0.387 | 0.564 |
+
+**Confusion matrices (October–December, 84 days, 21 of them impulse days):**
+- **Logistic Regression** caught 11 of the 21 impulse days, but also raised 34 false alarms.
+- **KNN** raised only 4 false alarms, but caught just 6 of the 21 impulse days.
 
 **Which signals help?** The same logistic regression trained on different groups of signals (ROC-AUC on October–December):
 
@@ -187,7 +190,7 @@ The effect was stronger in the spring, without any big sales, so sales do not ex
 | All signals | 0.554 |
 
 **Conclusion:**
-- Individual impulse days cannot be forecast reliably. The best model catches about half of the impulse days, but is only slightly better than a coin flip overall.
+- Individual impulse days cannot be forecast reliably. Both real models are only slightly better than a coin flip (ROC-AUC 0.55 and 0.56).
+- The two models make different trade-offs: Logistic Regression catches more impulse days but raises many false alarms, while KNN raises few false alarms but misses most impulse days.
 - The dummy model's 75% accuracy shows why accuracy alone is misleading: it never predicts an impulse day.
-- The Random Forest did worse than a coin flip, because a more complex model learns noise from only 239 training days.
 - Exam weeks are the most useful signal and health data the least, which matches the H3 result: exams raise the chance of impulse shopping on average, but sleep and activity do not predict it.
